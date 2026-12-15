@@ -15,7 +15,5 @@ jobs:
         run: ls
       - name: pythonのバージョンを表示する
         run: python --version
-      - name: 道具を入れる
-        run: pip install -r requirements-dev.txt
       - name: テストを動かす
         run: pytest
