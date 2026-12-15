@@ -7,3 +7,5 @@ jobs:
     steps:
       - name: 挨拶する
         run: echo "ちわ、Github Actions"
+      - name: ファイルの一覧を表示する
+        run: ls
