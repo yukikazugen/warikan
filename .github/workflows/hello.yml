@@ -1,0 +1,9 @@
+name: はじめてのワークフロー
+on:
+  push:
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 挨拶する
+        run: echo "ちわ、Github Actions”
