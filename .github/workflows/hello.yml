@@ -7,6 +7,8 @@ jobs:
     steps:
       - name: 挨拶する
         run: echo "ちわ、Github Actions"
+      - name: もう一度挨拶する
+        run: ech  "ちわちわ"
       - name: ファイルの一覧を表示する
         run: ls
       - name: 日時を表示する
