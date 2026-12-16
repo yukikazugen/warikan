@@ -19,7 +19,7 @@ jobs:
       - name: pythonのバージョンを表示する
         run: python --version
       - name: 道具を入れる
-        run: pip install -r requirements-dev.txt
+        run: pip install -r requirement-dev.txt
       - name: 書き方を検査する
         run: ruff check .
       - name: 書き方の崩れを検査する
