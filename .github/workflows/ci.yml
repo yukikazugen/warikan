@@ -26,6 +26,8 @@ jobs:
         run: ruff format --check .
       - name: テストを動かす
         run: pytest -v
+      - name: 早見表を作れるか確かめる
+        run: python build_site.py
   lint:
     runs-on: ubuntu-latest
     steps:
