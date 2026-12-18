@@ -1,0 +1,18 @@
+name: 毎朝の点検
+on:
+  schedule:
+    - cron: "30 8 * * *"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取り出す
+        uses: actions/checkout@v7
+      - name: Pythonを用意する
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: 道具をいれる
+        run: pip install -r requirements-dev.txt
+      - name: テストを動かす
+        run: pytest -v        
