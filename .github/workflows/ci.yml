@@ -26,6 +26,8 @@ jobs:
         run: ruff format --check .
       - name: テストを動かす
         run: pytest -v
+      - name: わざと失敗させる
+        run: exit 1        
   lint:
     runs-on: ubuntu-latest
     steps:
