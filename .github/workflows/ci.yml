@@ -4,16 +4,24 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch: 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false    
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
     steps:
       - name: リポジトリを取り出す
         uses: actions/checkout@v7
       - name: pythonを用意する
         uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: ${{ matrix.python-version }}
       - name: ファイルの一覧を表示する
         run: ls
       - name: pythonのバージョンを表示する
