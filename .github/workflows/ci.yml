@@ -11,6 +11,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      count: ${{ steps.count.outputs.count }}
     strategy:
       fail-fast: false    
       matrix:
@@ -36,6 +38,9 @@ jobs:
         run: ruff format --check .
       - name: テストを動かす
         run: pytest -v --junitxml=report.xml
+      - name: テストの件数を数える
+        id: count
+        run: echo "count=$(pytest --collect-only -q | grep -c '::')" >> $GITHUB_OUTPUT
       - name: テストの結果を保存する
         if: matrix.python-version == '3.13'
         uses: actions/upload-artifact@v7
@@ -86,3 +91,5 @@ jobs:
           name: test-report
       - name: 受け取ったファイルを表示する
         run: ls -l
+      - name: 件数をまとめに書く
+        run: echo "テストの件数は ${{ needs.test.outputs.count }} 件" >> $GITHUB_STEP_SUMMARY
