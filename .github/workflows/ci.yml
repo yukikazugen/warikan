@@ -35,7 +35,13 @@ jobs:
       - name: 書き方の崩れを検査する
         run: ruff format --check .
       - name: テストを動かす
-        run: pytest -v
+        run: pytest -v --junitxml=report.xml
+      - name: テストの結果を保存する
+        if: matrix.python-version == '3.13'
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: report.xml      
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -65,3 +71,8 @@ jobs:
       - name: 早見表を作る
         working-directory: scripts
         run: python build_site.py
+      - name: 早見表を保存する
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site
