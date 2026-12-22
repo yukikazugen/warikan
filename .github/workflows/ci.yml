@@ -97,3 +97,8 @@ jobs:
         run: echo "テストの件数は ${{ needs.test.outputs.count }} 件" >> $GITHUB_STEP_SUMMARY
       - name: ページの題名を表示する
         run: echo "ページの題名は ${{ vars.PAGE_TITLE }}"
+      - name: 件数をコメントする
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body "テストは ${{ needs.test.outputs.count }} 件です"
