@@ -8,14 +8,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Python と道具を用意する
-        uses: $/.github/actions/setup
-      - run: pytest -v
-      - name: テストの一覧をまとめに書く
-        run: pytest --collect-only -q >> $GITHUB_STEP_SUMMARY
+    uses: ./.github/workflows/test.yml
   lint:
     runs-on: ubuntu-latest
     steps:
